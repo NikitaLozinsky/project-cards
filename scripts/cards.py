@@ -25,6 +25,10 @@ def refs(ids):
     return ", ".join(f"[{i}]({i}.md)" for i in sorted(ids)) or "Нет"
 
 
+def dependency_refs(ids, cards):
+    return ", ".join(f"{ICONS[cards[i]['status']]} [{i}]({i}.md)" for i in sorted(ids)) or "Нет"
+
+
 def field(body, key, label):
     values = re.findall(rf"^\*\*{label}\*\* — (.+)$", body, re.M)
     require(len(values) == 1 and values[0].strip(), f"{key}: {label}")
@@ -164,7 +168,7 @@ def render(root, project, groups, goal, cards, stages):
         for i in ids:
             c = cards[i]
             s = c["status"]
-            index.append(f"| {i} | [{c['name']}]({i}.md){c['hint']} | {c['topic']} | {c['tier']} | {ICONS[s]} {s} | {refs(c['needs'])} |")
+            index.append(f"| {i} | [{c['name']}]({i}.md){c['hint']} | {c['topic']} | {c['tier']} | {ICONS[s]} {s} | {dependency_refs(c['needs'], cards)} |")
             text = c["body"]
             for label, value in (("Статус", s), ("Следующие карточки", refs(c["next"]))):
                 text = re.sub(
