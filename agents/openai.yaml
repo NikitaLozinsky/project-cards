@@ -1,0 +1,3 @@
+interface:
+  display_name: "Карточки проекта"
+  short_description: "Карточки, реестр, тир-лист и граф зависимостей"
